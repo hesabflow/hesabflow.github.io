@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HesabFlow — Mühasiblər üçün ağıllı alətlər</title>
+<meta name="description" content="HesabFlow Azərbaycanda mühasiblərin gündəlik işini avtomatlaşdıran alətlər hazırlayır: Azərbaycan dilində uçot proqramı və 1C üçün Telegram/WhatsApp köməkçisi.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5EA8'/%3E%3Cpath d='M17 15 V49 M32 15 V49 M17 32 H32 M32 18.5 H48 M32 32 H45' stroke='%23FFFFFF' stroke-width='7' fill='none'/%3E%3C/svg%3E">
+<meta property="og:title" content="HesabFlow">
+<meta property="og:description" content="Mühasiblər üçün ağıllı alətlər">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --blue: #1E5EA8; --blue-dark: #174A85; --light: #E5F1FB; --panel: #F3F5F8; --line: #D2D6DC; --text: #0F172A; --muted: #475569; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: #FFFFFF; line-height: 1.6; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--blue); text-decoration: none; letter-spacing: -0.02em; }
+  .nav-links { display: flex; gap: 24px; font-weight: 500; }
+  .nav-links a { color: var(--muted); text-decoration: none; }
+  .nav-links a:hover { color: var(--blue); }
+  .hero { background: var(--blue); color: #FFFFFF; padding: 88px 0; }
+  .hero h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; max-width: 760px; }
+  .hero p { margin: 0 0 32px; font-size: 19px; color: var(--light); max-width: 640px; }
+  .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; background: #FFFFFF; color: var(--blue); }
+  .btn:hover { background: var(--light); }
+  section { padding: 72px 0; }
+  h2 { margin: 0 0 12px; font-size: 32px; letter-spacing: -0.01em; }
+  .lead { margin: 0 0 36px; color: var(--muted); font-size: 18px; max-width: 680px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: #FFFFFF; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); }
+  .tag { display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--light); color: var(--blue-dark); }
+  .alt { background: var(--panel); }
+  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .products ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact a { padding: 12px 20px; border: 1px solid var(--blue); border-radius: 10px; text-decoration: none; font-weight: 700; }
+  .contact a:hover { background: var(--light); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) { .nav-links { display: none; } .hero { padding: 64px 0; } section { padding: 56px 0; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E5EA8"/><path d="M17 15 V49 M32 15 V49 M17 32 H32 M32 18.5 H48 M32 32 H45" stroke="#FFFFFF" stroke-width="7" fill="none"/></svg>
+      HesabFlow
+    </a>
+    <nav class="nav-links" aria-label="Əsas menyu">
+      <a href="#problem">Problem</a>
+      <a href="#mehsullar">Məhsullar</a>
+      <a href="#elaqe">Əlaqə</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Mühasiblər üçün ağıllı alətlər</h1>
+      <p>HesabFlow Azərbaycanda mühasiblərin gündəlik əl işini avtomatlaşdırır ki, vaxt yoxlamaya və qərarlara qalsın.</p>
+      <a class="btn" href="#elaqe">Pilotda iştirak et</a>
+    </div>
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <h2>Mühasibin vaxtı harada itir?</h2>
+      <p class="lead">Ticarət şirkətlərinin uçotu hələ də çoxlu təkrarlanan əl işi tələb edir.</p>
+      <div class="grid">
+        <div class="card"><h3>E-qaimələr</h3><p>Gələn və göndərilən qaimələri proqrama bir-bir, sətir-sətir daxil etmək.</p></div>
+        <div class="card"><h3>Bank çıxarışları</h3><p>Hər ödənişi kontragentlə və qaimə ilə əl ilə uzlaşdırmaq.</p></div>
+        <div class="card"><h3>ƏDV və hesabatlar</h3><p>Rəqəmləri bir neçə mənbədən yığıb yoxlamaq, səhvləri gec tapmaq.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mehsullar" class="alt">
+    <div class="wrap">
+      <h2>Məhsullar</h2>
+      <p class="lead">Hər funksiyanı real mühasibat işindən çıxan problemlər əsasında qurur və real şirkət məlumatları üzərində sınayırıq.</p>
+      <div class="products">
+        <div class="card">
+          <span class="tag">Pilot mərhələsində</span>
+          <h3>HesabFlow uçot proqramı</h3>
+          <p>Azərbaycan dilində, yerli tələblərə uyğun müasir uçot proqramı.</p>
+          <ul>
+            <li>E-qaimələrin idxalı və satış qaiməsi XML ixracı</li>
+            <li>Bank çıxarışlarının idxalı və uzlaşdırılması</li>
+            <li>ОСВ, üzləşmə aktı, ƏDV dövriyyəsi</li>
+            <li>1C-dən qalıqların köçürülməsi</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Hazırlanır</span>
+          <h3>HesabFlow Bot</h3>
+          <p>1C istifadəçiləri üçün Telegram/WhatsApp köməkçisi: proqramı dəyişmədən işin bir hissəsini telefondan görmək.</p>
+          <ul>
+            <li>Mesajla qaimə və tapşırıq yaratmaq</li>
+            <li>Yeni gələn qaimələr haqqında bildiriş</li>
+            <li>Qaralamaları təsdiqləmək</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="elaqe">
+    <div class="wrap">
+      <h2>Əlaqə</h2>
+      <p class="lead">Mühasibsiniz və ya ticarət şirkətinin uçotunu aparırsınız? Pilotda iştirak etmək və ya fikir bölüşmək üçün yazın.</p>
+      <div class="contact">
+        <a href="https://www.linkedin.com/in/yunis-allahverdi" target="_blank" rel="noopener">Yunis Allahverdi — LinkedIn</a>
+        <a href="https://www.linkedin.com/company/hesabflow" target="_blank" rel="noopener">HesabFlow — LinkedIn səhifəsi</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 HesabFlow · Bakı, Azərbaycan</div>
+</footer>
+
+</body>
+</html>
