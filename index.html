@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HesabFlow — Mühasiblər üçün ağıllı alətlər</title>
-<meta name="description" content="HesabFlow Azərbaycanda mühasiblərin gündəlik işini avtomatlaşdıran alətlər hazırlayır: Azərbaycan dilində uçot proqramı və 1C üçün Telegram/WhatsApp köməkçisi.">
+<meta name="description" content="HesabFlow tezliklə üç yeni alət çıxarır: e-taxes üçün Chrome əlavəsi, 1C üçün Telegram köməkçisi və Azərbaycan dilində uçot proqramı.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E5EA8'/%3E%3Cpath d='M17 15 V49 M32 15 V49 M17 32 H32 M32 18.5 H48 M32 32 H45' stroke='%23FFFFFF' stroke-width='7' fill='none'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hesabflow.github.io/">
-<meta property="og:title" content="HesabFlow — Mühasiblər üçün ağıllı alətlər">
-<meta property="og:description" content="Azərbaycan dilində uçot proqramı və 1C üçün Telegram/WhatsApp köməkçisi.">
+<meta property="og:title" content="HesabFlow — üç yeni alət tezliklə çıxır">
+<meta property="og:description" content="e-taxes üçün Chrome əlavəsi, 1C üçün Telegram köməkçisi və Azərbaycan dilində uçot proqramı.">
 <meta property="og:image" content="https://hesabflow.github.io/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -17,38 +17,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --blue: #1E5EA8; --blue-dark: #174A85; --light: #E5F1FB; --panel: #F3F5F8; --line: #D2D6DC; --text: #0F172A; --muted: #475569; }
+  :root { color-scheme: light; --blue: #1E5EA8; --blue-dark: #174A85; --light: #E5F1FB; --panel: #F3F5F8; --line: #D2D6DC; --text: #0F172A; --muted: #475569; }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: #FFFFFF; line-height: 1.6; }
+  body { margin: 0; font-family: Inter, "Segoe UI", system-ui, sans-serif; color: var(--text); background: #FFFFFF; line-height: 1.6; overflow-x: clip; }
   a { color: var(--blue); }
+  :focus-visible { outline: 3px solid #CCE4F7; outline-offset: 3px; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  header { border-bottom: 1px solid var(--line); }
   .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
   .brand { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; color: var(--blue); text-decoration: none; letter-spacing: -0.02em; }
   .nav-links { display: flex; gap: 24px; font-weight: 500; }
   .nav-links a { color: var(--muted); text-decoration: none; }
   .nav-links a:hover { color: var(--blue); }
-  .hero { background: var(--blue); color: #FFFFFF; padding: 88px 0; }
-  .hero h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; max-width: 760px; }
-  .hero p { margin: 0 0 32px; font-size: 19px; color: var(--light); max-width: 640px; }
-  .btn { display: inline-block; padding: 14px 24px; border-radius: 10px; font-weight: 700; text-decoration: none; background: #FFFFFF; color: var(--blue); }
+
+  .hero { position: relative; overflow: hidden; background: var(--blue); color: #FFFFFF; min-height: min(680px, calc(100svh - 72px)); padding: 84px 0 230px; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero .wrap { position: relative; }
+  .hero h1 { margin: 0 0 18px; font-size: clamp(34px, 5vw, 54px); line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; max-width: 620px; text-wrap: balance; }
+  .hero p { margin: 0 0 30px; font-size: 19px; color: var(--light); max-width: 540px; }
+  .btn { display: inline-block; padding: 14px 24px; border: 1px solid #FFFFFF; border-radius: 10px; font: inherit; font-weight: 700; text-decoration: none; background: #FFFFFF; color: var(--blue); cursor: pointer; }
   .btn:hover { background: var(--light); }
+  .btn.ghost { background: transparent; color: #FFFFFF; }
+  .btn.ghost:hover { background: var(--blue-dark); }
+
   section { padding: 72px 0; }
-  h2 { margin: 0 0 12px; font-size: 32px; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 12px; font-size: 32px; line-height: 1.2; letter-spacing: -0.02em; }
   .lead { margin: 0 0 36px; color: var(--muted); font-size: 18px; max-width: 680px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 20px; }
   .card { border: 1px solid var(--line); border-radius: 14px; padding: 24px; background: #FFFFFF; }
-  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
   .card p { margin: 0; color: var(--muted); }
+  .card ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
+  .card li + li { margin-top: 4px; }
   .tag { display: inline-block; margin-bottom: 12px; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--light); color: var(--blue-dark); }
   .alt { background: var(--panel); }
-  .products { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .products ul { margin: 12px 0 0; padding-left: 20px; color: var(--muted); }
-  .contact { display: flex; flex-wrap: wrap; gap: 12px; }
-  .contact a { padding: 12px 20px; border: 1px solid var(--blue); border-radius: 10px; text-decoration: none; font-weight: 700; }
-  .contact a:hover { background: var(--light); }
-  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
-  @media (max-width: 600px) { .nav-links { display: none; } .hero { padding: 64px 0; } section { padding: 56px 0; } }
+
+  .contact { background: var(--blue); color: #FFFFFF; }
+  .contact .lead { color: var(--light); margin-bottom: 28px; }
+  .contact .mail { margin: 0 0 20px; font-size: clamp(20px, 3.6vw, 32px); font-weight: 800; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+  .contact a:not(.btn) { color: #FFFFFF; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .contact .small { margin: 24px 0 0; color: var(--light); font-size: 15px; }
+  footer { padding: 28px 0; color: var(--muted); font-size: 14px; }
+  @media (max-width: 600px) { .nav-links { display: none; } .hero { padding: 48px 0 220px; } .hero p { font-size: 18px; } section { padding: 56px 0; } h2 { font-size: 27px; } }
 </style>
 </head>
 <body>
@@ -60,23 +70,63 @@
       HesabFlow
     </a>
     <nav class="nav-links" aria-label="Əsas menyu">
-      <a href="#problem">Problem</a>
       <a href="#mehsullar">Məhsullar</a>
+      <a href="#problem">Problem</a>
       <a href="#elaqe">Əlaqə</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero" id="hero">
+    <canvas id="snow" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>Mühasiblər üçün ağıllı alətlər</h1>
-      <p>HesabFlow Azərbaycanda mühasiblərin gündəlik əl işini avtomatlaşdırır ki, vaxt yoxlamaya və qərarlara qalsın.</p>
-      <a class="btn" href="#elaqe">Pilotda iştirak et</a>
+      <h1>Mühasiblər üçün üç yeni alət tezliklə çıxır</h1>
+      <p>HesabFlow e-qaimə, bank çıxarışı və 1C ilə bağlı təkrarlanan əl işini azaldır ki, vaxt yoxlamaya və qərarlara qalsın.</p>
+      <a class="btn" href="#elaqe">Çıxanda mənə xəbər verin</a>
     </div>
   </div>
 
-  <section id="problem">
+  <section id="mehsullar">
+    <div class="wrap">
+      <h2>Nə gəlir?</h2>
+      <p class="lead">Hər funksiyanı real mühasibat işindən çıxan problemlər əsasında qururuq.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Tezliklə</span>
+          <h3>HesabFlow QaiməHub</h3>
+          <p>e-taxes.gov.az ilə işləyənlər üçün Chrome əlavəsi.</p>
+          <ul>
+            <li>Qaimələrin içindəki mallar bir Excel faylında</li>
+            <li>Hansı malın hansı qaimədən gəldiyi görünür</li>
+            <li>Qaimələri bir-bir açıb köçürməyə ehtiyac qalmır</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Hazırlanır</span>
+          <h3>HesabFlow Bot</h3>
+          <p>1C istifadəçiləri üçün Telegram köməkçisi. Kompüterin yanında olmasanız da, cavab telefonunuzdadır.</p>
+          <ul>
+            <li>Anbar qalığı və qiymət</li>
+            <li>Müştərinin borcu</li>
+            <li>Satış qaralaması: yalnız siz təsdiqləyəndən sonra</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Pilot mərhələsində</span>
+          <h3>HesabFlow uçot proqramı</h3>
+          <p>Azərbaycan dilində, yerli tələblərə uyğun müasir uçot proqramı.</p>
+          <ul>
+            <li>E-qaimə və bank çıxarışlarının idxalı</li>
+            <li>ОСВ, üzləşmə aktı, ƏDV dövriyyəsi</li>
+            <li>1C-dən qalıqların köçürülməsi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem" class="alt">
     <div class="wrap">
       <h2>Mühasibin vaxtı harada itir?</h2>
       <p class="lead">Ticarət şirkətlərinin uçotu hələ də çoxlu təkrarlanan əl işi tələb edir.</p>
@@ -88,44 +138,17 @@
     </div>
   </section>
 
-  <section id="mehsullar" class="alt">
+  <section id="elaqe" class="contact">
     <div class="wrap">
-      <h2>Məhsullar</h2>
-      <p class="lead">Hər funksiyanı real mühasibat işindən çıxan problemlər əsasında qurur və real şirkət məlumatları üzərində sınayırıq.</p>
-      <div class="products">
-        <div class="card">
-          <span class="tag">Pilot mərhələsində</span>
-          <h3>HesabFlow uçot proqramı</h3>
-          <p>Azərbaycan dilində, yerli tələblərə uyğun müasir uçot proqramı.</p>
-          <ul>
-            <li>E-qaimələrin idxalı və satış qaiməsi XML ixracı</li>
-            <li>Bank çıxarışlarının idxalı və uzlaşdırılması</li>
-            <li>ОСВ, üzləşmə aktı, ƏDV dövriyyəsi</li>
-            <li>1C-dən qalıqların köçürülməsi</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="tag">Hazırlanır</span>
-          <h3>HesabFlow Bot</h3>
-          <p>1C istifadəçiləri üçün Telegram/WhatsApp köməkçisi: proqramı dəyişmədən işin bir hissəsini telefondan görmək.</p>
-          <ul>
-            <li>Mesajla qaimə və tapşırıq yaratmaq</li>
-            <li>Yeni gələn qaimələr haqqında bildiriş</li>
-            <li>Qaralamaları təsdiqləmək</li>
-          </ul>
-        </div>
+      <h2>Hazır olanda ilk sizə yazaq</h2>
+      <p class="lead">Hansı alətin sizə lazım olduğunu bir cümlə ilə yazın, çıxan kimi xəbər verək. Uçot proqramının pilotunda iştirak etmək üçün də bura yazın.</p>
+      <p class="mail" id="mail">hesabflow.team@gmail.com</p>
+      <div class="actions">
+        <a class="btn" href="mailto:hesabflow.team@gmail.com?subject=HesabFlow%3A%20%C3%A7%C4%B1xanda%20m%C9%99n%C9%99%20x%C9%99b%C9%99r%20verin&body=Salam!%20M%C9%99n%C9%99%20bu%20al%C9%99t%20laz%C4%B1md%C4%B1r%20(Qaim%C9%99Hub%20%2F%20Bot%20%2F%20u%C3%A7ot%20proqram%C4%B1)%3A%20">E-poçt yazın</a>
+        <button class="btn ghost" id="copy" type="button">Ünvanı kopyala</button>
+        <a class="btn ghost" href="https://www.linkedin.com/company/hesabflow" target="_blank" rel="noopener">LinkedIn-də izləyin</a>
       </div>
-    </div>
-  </section>
-
-  <section id="elaqe">
-    <div class="wrap">
-      <h2>Əlaqə</h2>
-      <p class="lead">Mühasibsiniz və ya ticarət şirkətinin uçotunu aparırsınız? Pilotda iştirak etmək və ya fikir bölüşmək üçün yazın.</p>
-      <div class="contact">
-        <a href="https://www.linkedin.com/in/yunis-allahverdi" target="_blank" rel="noopener">Yunis Allahverdi — LinkedIn</a>
-        <a href="https://www.linkedin.com/company/hesabflow" target="_blank" rel="noopener">HesabFlow — LinkedIn səhifəsi</a>
-      </div>
+      <p class="small">Çıxış tarixi dəqiqləşəndə burada və LinkedIn-də elan edəcəyik. Təsisçi: <a href="https://www.linkedin.com/in/yunis-allahverdi" target="_blank" rel="noopener">Yunis Allahverdi</a></p>
     </div>
   </section>
 </main>
@@ -134,5 +157,181 @@
   <div class="wrap">© 2026 HesabFlow · Bakı, Azərbaycan</div>
 </footer>
 
+<script>
+{
+  // Ünvanı kopyala
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('hesabflow.team@gmail.com'); copy.textContent = 'Kopyalandı'; }
+    catch { getSelection().selectAllChildren(document.getElementById('mail')); copy.textContent = 'Seçildi, Ctrl+C basın'; }
+    setTimeout(() => copy.textContent = 'Ünvanı kopyala', 2500);
+  });
+}
+{
+  // Qar: yalnız dekabr, yanvar və fevralda yağır, sonra özü dayanır.
+  const winter = [11, 0, 1].includes(new Date().getMonth());
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.getElementById('hero'), cv = document.getElementById('snow'), c = cv.getContext('2d');
+  const STEP = 2, rnd = (a, b) => a + Math.random() * (b - a);
+  let W, H, dpr, city, roofs, ground, text, flakes = [], raf = 0, last = 0;
+  const mouse = { x: -999, y: -999, vx: 0, vy: 0 };
+
+  // İçərişəhər: Qız Qalası, qala divarı və evlər
+  function drawCity() {
+    const el = document.createElement('canvas'); el.width = W * dpr; el.height = H * dpr;
+    const g = el.getContext('2d'); g.scale(dpr, dpr);
+    const s = Math.max(.62, Math.min(1.15, W / 1150)), y0 = H - 14;
+    const box = (x, w, h) => g.fillRect(x, y0 - h, w, h);
+    const lamp = (x, y, w = 7, h = 12) => { g.beginPath(); g.roundRect(x, y0 - y, w * s, h * s, [w * s / 2, w * s / 2, 0, 0]); g.fill(); };
+    const DARK = '#174A85', LIT = '#CCE4F7';
+    // evlər
+    const hs = [58, 84, 66, 98, 72, 90, 60, 104, 76, 88], ws = [78, 62, 92, 58, 84, 66, 96, 60, 74, 88];
+    const cx = W * (W < 700 ? .74 : .8), tw = 104 * s, th = 262 * s;
+    let x = -20 * s, i = 0; const lamps = [];
+    while (x < cx - tw / 2 - 8 * s) {
+      const w = Math.min(ws[i % 10] * s, cx - tw / 2 - x), h = hs[(i * 3) % 10] * s;
+      g.fillStyle = DARK; box(x, w - 3 * s, h);
+      if (i % 3 === 1) box(x + w * .62, 9 * s, h + 15 * s);
+      for (let k = 0; k < 3; k++) if ((i * 7 + k * 5) % 4 < 2) lamps.push([x + w * (.16 + k * .26), h - 16 * s]);
+      x += w; i++;
+    }
+    g.fillStyle = LIT; lamps.forEach(l => lamp(...l));
+    // qüllə
+    g.fillStyle = DARK; box(cx - tw / 2, tw, th); box(cx + tw / 2 - 12 * s, 62 * s, th * .92);
+    g.strokeStyle = '#1E5EA8'; g.lineWidth = Math.max(1, 1.6 * s);
+    for (let y = th * .36; y < th - 12 * s; y += 11 * s) { g.beginPath(); g.moveTo(cx - tw / 2, y0 - y); g.quadraticCurveTo(cx, y0 - y + 7 * s, cx + tw / 2 - 12 * s, y0 - y); g.stroke(); }
+    g.beginPath(); g.moveTo(cx + tw / 2 - 12 * s, y0); g.lineTo(cx + tw / 2 - 12 * s, y0 - th * .93); g.stroke();
+    g.fillStyle = LIT; [[-14, 196], [10, 146], [-8, 98]].forEach(([a, b]) => lamp(cx + a * s, b * s, 8, 15));
+    // qala divarı
+    g.fillStyle = DARK;
+    for (let a = cx + tw / 2 + 53 * s; a < W + 40; a += 40 * s) { box(a, 41 * s, 62 * s); box(a + 8 * s, 24 * s, 82 * s); }
+    return el;
+  }
+
+  // Qarın yığıldığı səth: base = səthin y-i, snow = qarın hündürlüyü, goal = dolacağı hündürlük
+  function surface(base, depth) {
+    const n = base.length, edge = new Float32Array(n).fill(99);
+    for (let i = 1; i < n; i++) edge[i] = Math.abs(base[i] - base[i - 1]) > 3 ? 0 : edge[i - 1] + 1;
+    for (let i = n - 2; i >= 0; i--) edge[i] = Math.min(edge[i], Math.abs(base[i] - base[i + 1]) > 3 ? 0 : edge[i + 1] + 1);
+    const goal = Float32Array.from(base, (b, i) => b > H - 20 && depth < 20 ? 0 : (depth + depth * .28 * Math.sin(i / 47) + depth * .14 * Math.sin(i / 17 + 1)) * Math.min(1, Math.sqrt((edge[i] + .6) / 5)));
+    return { base, goal, edge, snow: goal.map(v => winter ? v * (calm ? 1 : .75) : depth < 20 ? 0 : v) };
+  }
+
+  const makeFlake = (top) => {
+    const r = Math.random() ** 2 * 2.9 + .9;
+    return { x: rnd(-40, W + 40), y: top ? rnd(-60, -5) : rnd(-40, H * .85), r, v: .35 + r * .33, vx: 0, vy: .5, p: rnd(0, 6.3), a: rnd(.45, .95), front: Math.random() < .45 };
+  };
+
+  function size() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    if (w === W && h === H) return;
+    W = w; H = h; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = W * dpr; cv.height = H * dpr;
+    city = drawCity();
+    const n = Math.ceil(W / STEP), px = city.getContext('2d').getImageData(0, 0, city.width, city.height).data;
+    const top = new Float32Array(n).fill(H);
+    for (let i = 0; i < n; i++) { const X = Math.min(city.width - 1, Math.round(i * STEP * dpr)); for (let y = 0; y < city.height; y++) if (px[(y * city.width + X) * 4 + 3] > 128) { top[i] = y / dpr; break; } }
+    const b = hero.getBoundingClientRect(), p = hero.querySelector('p').getBoundingClientRect();
+    text = [p.left - b.left - 8, p.top - b.top - 8, p.right - b.left + 8, p.bottom - b.top + 8];
+    roofs = surface(top, W < 700 ? 7 : 11);
+    ground = surface(new Float32Array(n).fill(H), W < 700 ? 30 : 42);
+    flakes = winter ? Array.from({ length: Math.min(210, Math.round(W * H / 4200)) }, () => makeFlake(false)) : [];
+    draw();
+  }
+
+  function step(k, t) {
+    mouse.vx *= .86 ** k; mouse.vy *= .86 ** k;
+    const breeze = Math.sin(t / 5200) * .35;
+    for (const s of [roofs, ground]) for (let i = 1; i < s.snow.length - 1; i++) {
+      if (i === 1) { const z = s.snow.length; s.snow[0] = s.snow[1]; s.snow[z - 1] = s.snow[z - 2]; }
+      s.snow[i] += (s.goal[i] - s.snow[i]) * .0035 * k;
+      if (s.edge[i] > 1) s.snow[i] += (s.snow[i - 1] + s.snow[i + 1] - 2 * s.snow[i]) * .06;
+    }
+    for (let j = flakes.length - 1; j >= 0; j--) {
+      const f = flakes[j], dx = f.x - mouse.x, dy = f.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+      f.vx += (breeze + Math.sin(t / 900 + f.p) * .3 - f.vx) * .035 * k;
+      f.vy += (f.v - f.vy) * .035 * k;
+      if (d < 140) { const q = (1 - d / 140) * k; f.vx += (mouse.vx * .09 + dx / d * .55) * q; f.vy += (mouse.vy * .09 + dy / d * .55) * q; }
+      f.x += f.vx * k; f.y += f.vy * k;
+      if (f.x < -50) f.x = W + 40; else if (f.x > W + 50) f.x = -40;
+      const i = Math.max(0, Math.min(ground.snow.length - 1, Math.round(f.x / STEP)));
+      const s = f.front ? ground : roofs, over = f.y - (s.base[i] - s.snow[i]);
+      const landed = f.vy > 0 && over > 0 && over < 14 && s.goal[i] > 0;
+      if (landed) for (let m = -2; m <= 2; m++) if (s.snow[i + m] !== undefined && s.edge[i + m] > 1) s.snow[i + m] += f.r * .16 * (1 - Math.abs(m) / 3);
+      if (landed || f.y > H - ground.snow[i] * .5) { if (f.puff) flakes.splice(j, 1); else flakes[j] = makeFlake(true); }
+    }
+  }
+
+  function draw() {
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    const pile = s => {
+      c.fillStyle = '#FFFFFF'; c.beginPath();
+      for (let i = 0; i < s.snow.length; i++) {
+        const x = i * STEP, y = s.base[i], h = s.snow[i];
+        if (h > .3) c.rect(x, y - h, STEP + .3, h + 1);
+      }
+      c.fill();
+    };
+    const dots = front => {
+      for (const f of flakes) if (f.front === front) {
+        c.globalAlpha = f.x > text[0] && f.x < text[2] && f.y > text[1] && f.y < text[3] ? .16 : f.a; // yazı oxunaqlı qalsın
+        if (f.r > 2.9) {
+          c.strokeStyle = '#FFFFFF'; c.lineWidth = 1.1; c.beginPath();
+          for (let q = 0; q < 6; q++) {
+            const a = q * Math.PI / 3 + f.p + f.x / 90, u = Math.cos(a), v = Math.sin(a), R = f.r * 2;
+            c.moveTo(f.x, f.y); c.lineTo(f.x + u * R, f.y + v * R);
+            for (const z of [-.6, .6]) { c.moveTo(f.x + u * R * .55, f.y + v * R * .55); c.lineTo(f.x + u * R * .55 + Math.cos(a + z) * R * .36, f.y + v * R * .55 + Math.sin(a + z) * R * .36); }
+          }
+          c.stroke();
+        } else { c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(f.x, f.y, f.r, 0, 6.3); c.fill(); }
+      }
+      c.globalAlpha = 1;
+    };
+    dots(false);
+    c.drawImage(city, 0, 0, W, H);
+    pile(roofs); dots(true);
+    c.fillStyle = '#FFFFFF'; c.beginPath(); c.moveTo(0, H);
+    ground.snow.forEach((h, i) => c.lineTo(i * STEP, H - h)); c.lineTo(W, H - ground.snow.at(-1)); c.lineTo(W, H); c.fill();
+  }
+
+  function loop(t) { const k = Math.min(3, (t - last) / 16.7 || 1); last = t; step(k, t); draw(); raf = requestAnimationFrame(loop); }
+
+  // Siçan qarı itələyir, damdakı və yerdəki qarı süpürüb havaya qaldırır
+  function sweep(x0, x1, y, vx, vy) {
+    const power = Math.min(1, Math.hypot(vx, vy) / 14), R = 26;
+    for (const s of [roofs, ground]) for (let i = Math.max(0, Math.floor((Math.min(x0, x1) - R) / STEP)); i < Math.min(s.snow.length, (Math.max(x0, x1) + R) / STEP); i++) {
+      const X = i * STEP, topY = s.base[i] - s.snow[i];
+      if (y < topY - 12 || y > s.base[i] + 14 || s.snow[i] < 1) continue;
+      const off = Math.max(0, Math.min(x0, x1) - X, X - Math.max(x0, x1)), cut = s.snow[i] * .5 * power * (1 - off / R);
+      if (cut <= 0) continue;
+      s.snow[i] -= cut;
+      if (flakes.length < 420 && Math.random() < cut * .16) {
+        const r = rnd(.9, 2.4);
+        flakes.push({ x: X, y: topY - 2, r, v: .5 + r * .4, vx: vx * rnd(.1, .3) + rnd(-1, 1), vy: -rnd(1, 3.4) - Math.abs(vy) * .08, p: rnd(0, 6.3), a: .95, front: s === ground, puff: true });
+      }
+    }
+  }
+
+  size();
+  new ResizeObserver(size).observe(hero);
+  if (winter && !calm) {
+    hero.addEventListener('pointermove', e => {
+      const b = hero.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
+      if (mouse.x > -900) {
+        const vx = Math.max(-40, Math.min(40, x - mouse.x)), vy = Math.max(-40, Math.min(40, y - mouse.y));
+        mouse.vx = mouse.vx * .5 + vx * .5; mouse.vy = mouse.vy * .5 + vy * .5;
+        sweep(mouse.x, x, y, vx, vy);
+      }
+      mouse.x = x; mouse.y = y;
+    });
+    hero.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; });
+    new IntersectionObserver(([e]) => {
+      cancelAnimationFrame(raf); raf = 0;
+      if (e.isIntersecting) { last = performance.now(); raf = requestAnimationFrame(loop); }
+    }).observe(hero);
+  }
+}
+</script>
 </body>
 </html>
